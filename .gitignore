@@ -1,0 +1,26 @@
+# Gradle & Android build outputs
+.gradle/
+.kotlin/
+build/
+**/build/
+local.properties
+captures/
+
+# IDE & OS
+.idea/
+*.iml
+.DS_Store
+*.swp
+*.bak
+
+# Signing & packages
+*.keystore
+*.jks
+*.apk
+*.aab
+*.ap_
+*.idsig
+
+# Local proprietary reference dumps (never commit)
+work/
+tools/

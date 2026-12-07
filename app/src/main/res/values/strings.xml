@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VTGOOGLE</string>
+    <string name="xposed_description">OriginOS Google Restore: double-tap power to Google Wallet, 0.5s power hold to Gemini, nav-bar long-press to Circle to Search, SecIME autofill fix, native FCM push, full Live Updates unlock, and optional Android Auto USB handshake.</string>
+
+    <string name="status_active_title">Module Active</string>
+    <string name="status_inactive_title">Module Inactive</string>
+    <string name="status_active_subtitle">Xposed hook is injected (%1$s). Toggle changes apply immediately unless marked soft-reboot.</string>
+    <string name="status_inactive_subtitle">Enable VTGOOGLE in Vector / LSPosed with scope: System Framework (android), com.vivo.upslide, and com.android.systemui, then soft-reboot.</string>
+    <string name="status_prefs_warning">New XSharedPreferences (world-readable) is unavailable. Check Vector/LSPosed activation and re-open this app.</string>
+    <string name="status_hooks_chip">System Hooks: %1$d/%2$d</string>
+    <string name="status_upslide_chip">UpSlide: %1$d/%2$d matched</string>
+    <string name="status_upslide_missing">UpSlide APK not found</string>
+    <string name="status_inspect_hint">Tap a badge above to inspect live hook status and resolved UpSlide symbols.</string>
+
+    <string name="section_gestures">Gestures &amp; Hardware</string>
+    <string name="power_double_tap_title">Power Double-Tap Action</string>
+    <string name="power_double_tap_desc">Overrides OriginOS Vivo Pay double-tap behavior while preserving Power + VolDown screenshots.</string>
+    <string name="mode_wallet">Wallet</string>
+    <string name="mode_custom">Custom</string>
+    <string name="mode_off">Off</string>
+    <string name="pick_custom_app">Choose App</string>
+    <string name="custom_app_none">No custom app selected (falls back to Google Wallet)</string>
+    <string name="custom_app_selected">Target: %1$s (%2$s)</string>
+
+    <string name="power_long_press_title">0.5s Power Hold to Gemini</string>
+    <string name="power_long_press_desc">Launches native Google Assistant / Gemini overlay instead of Jovi, keeping the 3s power menu.</string>
+
+    <string name="nav_bar_cts_title">Bottom Nav-Bar Long-Press to Circle to Search</string>
+    <string name="nav_bar_cts_desc">Uses dynamic bytecode matching in com.vivo.upslide and cancels Launcher recents animation cleanly.</string>
+    <string name="settle_delay_label">Launcher cancel settle delay: %1$d ms</string>
+
+    <string name="section_system">Google Services &amp; System</string>
+    <string name="feature_restore_title">Restore Google System Features</string>
+    <string name="feature_restore_desc">Removes cn.google.services and injects GOOGLE_EXPERIENCE + CONTEXTUAL_SEARCH (soft-reboot required to apply).</string>
+
+    <string name="sec_ime_title">Disable SecIME Password Hijack</string>
+    <string name="sec_ime_desc">Allows Google Password Manager and Autofill inline suggestions to appear on password fields.</string>
+
+    <string name="fcm_unlock_title">Unlock Native FCM Push Delivery</string>
+    <string name="fcm_unlock_desc">Exempts C2DM/FCM broadcasts, prevents GMS freezing, and permits cold push wakeup.</string>
+
+    <string name="live_updates_title">Unlock All-App Android Live Updates</string>
+    <string name="live_updates_desc">Bypasses both system_server &amp; SystemUI/Origin Island allowlists and stops OriginOS from disabling OP_POST_PROMOTED_NOTIFICATIONS on app install.</string>
+
+    <string name="android_auto_title">Android Auto USB Handshake (Optional)</string>
+    <string name="android_auto_desc">Off by default. Forwards GMS projection handshake to IUsbManager on CN ROMs.</string>
+
+    <string name="section_env">Environment &amp; Live Updates Audit</string>
+    <string name="env_checking">Scanning system features and packages…</string>
+    <string name="live_updates_audit_btn">Audit &amp; Fix Existing Apps (Root)</string>
+    <string name="live_updates_audit_idle">Installed apps declaring POST_PROMOTED_NOTIFICATIONS: %1$d</string>
+    <string name="live_updates_audit_result">Checked %1$d apps: %2$d allowed, %3$d ignored.</string>
+    <string name="live_updates_fix_confirm_title">Fix Live Updates Permissions</string>
+    <string name="live_updates_fix_confirm_msg">Grant POST_PROMOTED_NOTIFICATIONS (AppOps allow) via root for %1$d blocked apps?\n\n%2$s</string>
+    <string name="live_updates_fix_action">Fix All</string>
+    <string name="live_updates_fix_done">Updated %1$d apps to allow Live Updates.</string>
+    <string name="live_updates_fix_partial">Fixed %1$d apps, but %2$d still remain ignored. Check root shell output.</string>
+    <string name="live_updates_all_allowed">All %1$d apps declaring POST_PROMOTED_NOTIFICATIONS are already allowed.</string>
+    <string name="root_unavailable">Root shell (su) unavailable or denied.</string>
+    <string name="proxy_tip">Tip: Keep your proxy/VPN app allowed to autostart and run in background for reliable GMS &amp; FCM connectivity.</string>
+
+    <string name="dialog_hooks_title">System Hook Health</string>
+    <string name="dialog_upslide_title">UpSlide Dynamic Signatures</string>
+    <string name="dialog_pick_app_title">Select Target App</string>
+    <string name="dialog_close">Close</string>
+    <string name="dialog_cancel">Cancel</string>
+</resources>

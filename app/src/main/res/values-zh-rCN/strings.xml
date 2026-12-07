@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VTGOOGLE</string>
+    <string name="xposed_description">OriginOS 谷歌生态与原生体验增强：双击电源键打开 Google 钱包、长按 0.5 秒唤起 Gemini、长按小白条唤起即圈即搜、解除安全键盘密码劫持、解锁完整 FCM 推送、全应用原生 Live Updates 实时更新（含拦截新装默认禁用）及可选 Android Auto USB 握手。</string>
+
+    <string name="status_active_title">模块已激活</string>
+    <string name="status_inactive_title">模块未激活</string>
+    <string name="status_active_subtitle">Xposed 已成功注入（%1$s）。除标注需软重启的项外，开关改动实时生效。</string>
+    <string name="status_inactive_subtitle">请在 Vector / LSPosed 中启用 VTGOOGLE，勾选「系统框架 (android)」、「com.vivo.upslide」与「系统界面 (com.android.systemui)」，然后执行软重启。</string>
+    <string name="status_prefs_warning">未检测到全局可读配置（New XSharedPreferences）。请确认模块已勾选激活后重新打开本应用。</string>
+    <string name="status_hooks_chip">系统 Hook: %1$d/%2$d</string>
+    <string name="status_upslide_chip">UpSlide 特征: %1$d/%2$d</string>
+    <string name="status_upslide_missing">未找到 UpSlide.apk</string>
+    <string name="status_inspect_hint">点击上方状态标签可查看各 Hook 运行状态与 UpSlide 动态解析符号。</string>
+
+    <string name="section_gestures">按键与手势增强</string>
+    <string name="power_double_tap_title">双击电源键动作</string>
+    <string name="power_double_tap_desc">接管 OriginOS 双击电源键 Vivo Pay 行为，完整保留「电源键 + 音量下」截屏。</string>
+    <string name="mode_wallet">Google 钱包</string>
+    <string name="mode_custom">自定义应用</string>
+    <string name="mode_off">关闭</string>
+    <string name="pick_custom_app">选择应用</string>
+    <string name="custom_app_none">尚未选择自定义应用（将回退打开 Google 钱包）</string>
+    <string name="custom_app_selected">当前目标：%1$s (%2$s)</string>
+
+    <string name="power_long_press_title">长按电源键 0.5 秒唤起 Gemini</string>
+    <string name="power_long_press_desc">替换为原生 Google 助理 / Gemini 浮层，保留长按 3 秒关机菜单。</string>
+
+    <string name="nav_bar_cts_title">长按底部小白条唤起即圈即搜</string>
+    <string name="nav_bar_cts_desc">基于 com.vivo.upslide 动态字节码特征匹配，自动取消桌面最近任务动画防止闪屏。</string>
+    <string name="settle_delay_label">桌面动画取消等待延迟：%1$d ms</string>
+
+    <string name="section_system">谷歌服务与系统修复</string>
+    <string name="feature_restore_title">恢复谷歌系统特性（去 cn.google.services）</string>
+    <string name="feature_restore_desc">运行时移除 cn.google.services 并注入 GOOGLE_EXPERIENCE 与 CONTEXTUAL_SEARCH（修改后需软重启生效）。</string>
+
+    <string name="sec_ime_title">禁用安全键盘劫持密码框</string>
+    <string name="sec_ime_desc">让 Google 密码管理器与自动填充内联建议能在密码输入框正常弹出。</string>
+
+    <string name="fcm_unlock_title">解锁原生 FCM 推送投递</string>
+    <string name="fcm_unlock_desc">豁免 C2DM/FCM 广播拦截、禁止系统冻结 GMS 并放行 FCM 冷启动唤醒。</string>
+
+    <string name="live_updates_title">全应用解锁原生 Android Live Updates</string>
+    <string name="live_updates_desc">解除国行 system_server 与 SystemUI（原子岛）双重白名单限制，并拦截新安装应用时默认关闭 OP_POST_PROMOTED_NOTIFICATIONS。</string>
+
+    <string name="android_auto_title">Android Auto USB 握手修复（可选）</string>
+    <string name="android_auto_desc">默认关闭。在国行 ROM 上转发 GMS 车载投屏握手至 IUsbManager。</string>
+
+    <string name="section_env">环境诊断与存量 Live Updates 修复</string>
+    <string name="env_checking">正在扫描系统特性与已安装应用…</string>
+    <string name="live_updates_audit_btn">检测并修复存量应用权限（Root）</string>
+    <string name="live_updates_audit_idle">已安装且声明 POST_PROMOTED_NOTIFICATIONS 的应用：%1$d 个</string>
+    <string name="live_updates_audit_result">已检查 %1$d 个应用：%2$d 个已放行，%3$d 个仍被忽略（ignore）。</string>
+    <string name="live_updates_fix_confirm_title">修复存量 Live Updates 权限</string>
+    <string name="live_updates_fix_confirm_msg">将通过 Root 为以下 %1$d 个被国行默认禁用的应用放行 POST_PROMOTED_NOTIFICATIONS（appops allow）：\n\n%2$s</string>
+    <string name="live_updates_fix_action">一键修复</string>
+    <string name="live_updates_fix_done">已为 %1$d 个应用放行 Live Updates 权限。</string>
+    <string name="live_updates_fix_partial">已修复 %1$d 个应用，仍有 %2$d 个处于忽略（ignore）状态，请检查系统权限或 Root 执行环境。</string>
+    <string name="live_updates_all_allowed">全部 %1$d 个声明该权限的应用均已放行，无需修复。</string>
+    <string name="root_unavailable">无法获取 Root（su）权限或被拒绝。</string>
+    <string name="proxy_tip">提示：请确保代理/VPN 应用已允许自启动及后台高耗电运行，以维持稳定的 GMS 与 FCM 连接。</string>
+
+    <string name="dialog_hooks_title">系统 Hook 运行状态</string>
+    <string name="dialog_upslide_title">UpSlide 动态特征解析详情</string>
+    <string name="dialog_pick_app_title">选择目标应用</string>
+    <string name="dialog_close">关闭</string>
+    <string name="dialog_cancel">取消</string>
+</resources>

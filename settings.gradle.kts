@@ -15,5 +15,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "VTGOOGLE"
+rootProject.name = "VT Google"
 include(":app")

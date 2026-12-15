@@ -1,0 +1,28 @@
+VTGOOGLE 由 xkkabishou 发布。项目自身的代码采用 GNU 通用公共许可证第 3 版（GPL-3.0-only）。
+源码及版本构建说明见 https://github.com/xkkabishou/VTGOOGLE
+许可证全文见 https://github.com/xkkabishou/VTGOOGLE/blob/main/LICENSE
+
+第三方组件保留各自作者的版权与许可。Apache 许可证第 2 版原文随本包附于 Apache-2.0.txt。
+
+AndroidX、约束布局与 Android 数据绑定库（Android 开源项目）
+https://android.googlesource.com/platform/frameworks/support/
+https://github.com/androidx/constraintlayout
+
+Material Components for Android（Google）
+https://github.com/material-components/material-components-android
+
+Kotlin 标准库、Kotlin 协程和 JetBrains 注解（JetBrains 及贡献者）
+https://github.com/JetBrains/kotlin
+https://github.com/Kotlin/kotlinx.coroutines
+https://github.com/JetBrains/java-annotations
+
+Guava 的 ListenableFuture 接口及 Error Prone 注解（Google 及贡献者）
+https://github.com/google/guava
+https://github.com/google/error-prone
+
+Google Play 服务与 ML Kit 的条码和中文文字识别库，以及它们依赖的数据传输与编码组件，按各自的条款提供。
+https://developers.google.com/android/guides/overview
+https://developers.google.com/ml-kit/terms
+https://github.com/firebase/firebase-android-sdk
+
+Xposed API 仅用于编译，运行时由用户安装的框架提供。

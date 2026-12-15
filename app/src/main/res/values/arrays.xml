@@ -4,5 +4,6 @@
         <item>android</item>
         <item>com.vivo.upslide</item>
         <item>com.android.systemui</item>
+        <item>com.vivo.systemuiplugin</item>
     </string-array>
 </resources>

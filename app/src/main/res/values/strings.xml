@@ -6,7 +6,7 @@
     <string name="status_active_title">Module Active</string>
     <string name="status_inactive_title">Module Inactive</string>
     <string name="status_active_subtitle">Xposed hook is injected (%1$s). Toggle changes apply immediately unless marked soft-reboot.</string>
-    <string name="status_inactive_subtitle">Enable VTGOOGLE in Vector / LSPosed with scope: System Framework (android), com.vivo.upslide, and com.android.systemui, then soft-reboot.</string>
+    <string name="status_inactive_subtitle">Enable VTGOOGLE in Vector / LSPosed with scope: System Framework (android), com.vivo.upslide, com.android.systemui, and com.vivo.systemuiplugin, then soft-reboot.</string>
     <string name="status_prefs_warning">New XSharedPreferences (world-readable) is unavailable. Check Vector/LSPosed activation and re-open this app.</string>
     <string name="status_hooks_chip">System Hooks: %1$d/%2$d</string>
     <string name="status_upslide_chip">UpSlide: %1$d/%2$d matched</string>
@@ -24,7 +24,9 @@
     <string name="custom_app_selected">Target: %1$s (%2$s)</string>
 
     <string name="power_long_press_title">0.5s Power Hold to Gemini</string>
-    <string name="power_long_press_desc">Launches native Google Assistant / Gemini overlay instead of Jovi, keeping the 3s power menu.</string>
+    <string name="power_long_press_desc">Launches the system default digital assistant (Gemini by default) instead of Jovi, keeping the 3s power menu.</string>
+    <string name="default_assistant_btn">Default Digital Assistant App</string>
+    <string name="default_assistant_open_failed">Unable to open the system digital assistant settings</string>
 
     <string name="nav_bar_cts_title">Bottom Nav-Bar Long-Press to Circle to Search</string>
     <string name="nav_bar_cts_desc">Uses dynamic bytecode matching in com.vivo.upslide and cancels Launcher recents animation cleanly.</string>
@@ -39,12 +41,23 @@
 
     <string name="fcm_unlock_title">Unlock Native FCM Push Delivery</string>
     <string name="fcm_unlock_desc">Exempts C2DM/FCM broadcasts, prevents GMS freezing, and permits cold push wakeup.</string>
+    <string name="fcm_exclude_vivo_push_title">Auto-Exclude VivoPush Apps</string>
+    <string name="fcm_exclude_vivo_push_desc">Automatically blocks FCM wakeups for apps declaring VivoPush receivers to avoid duplicate notifications.</string>
+    <string name="fcm_exclude_summary_fmt">%1$d in list · %2$d VivoPush apps detected</string>
+    <string name="fcm_exclude_manage_btn">Exclusions</string>
+    <string name="fcm_exclude_dialog_title">FCM Excluded Apps</string>
+    <string name="fcm_exclude_reset_defaults">Reset Defaults</string>
+    <string name="fcm_exclude_save">Save</string>
+    <string name="fcm_exclude_saved_toast">Saved %1$d excluded apps (takes effect immediately)</string>
+    <string name="fcm_exclude_empty">No installed FCM apps found.</string>
 
     <string name="live_updates_title">Unlock All-App Android Live Updates</string>
     <string name="live_updates_desc">Bypasses both system_server &amp; SystemUI/Origin Island allowlists and stops OriginOS from disabling OP_POST_PROMOTED_NOTIFICATIONS on app install.</string>
 
     <string name="android_auto_title">Android Auto USB Handshake (Optional)</string>
     <string name="android_auto_desc">Off by default. Forwards GMS projection handshake to IUsbManager on CN ROMs.</string>
+    <string name="hide_abe_notifications_title">Hide Smart Engine Notifications (Optional)</string>
+    <string name="hide_abe_notifications_desc">Off by default. Hides all notifications from 智慧引擎 (com.vivo.abe) in SystemUI, including cloud promotions and high-power reminders. Takes effect for newly posted notifications; restart SystemUI to clear existing ones.</string>
 
     <string name="section_env">Environment &amp; Live Updates Audit</string>
     <string name="env_checking">Scanning system features and packages…</string>
@@ -65,4 +78,83 @@
     <string name="dialog_pick_app_title">Select Target App</string>
     <string name="dialog_close">Close</string>
     <string name="dialog_cancel">Cancel</string>
+
+    <string name="section_wallet_pass">Google Wallet Pass Importer (Flight / 12306)</string>
+    <string name="share_to_wallet_label">Import to Google Wallet</string>
+    <string name="wallet_pass_notif_service_label">VTGOOGLE Wallet Pass Listener</string>
+    <string name="wallet_pass_channel_name">Wallet Pass Suggestions</string>
+    <string name="wallet_pass_channel_desc">Alerts when a boarding pass or 12306 train trip is ready to add to Google Wallet</string>
+    <string name="wallet_pass_notif_title">%1$s · %2$s → %3$s</string>
+    <string name="wallet_pass_notif_tap">Tap to add to Google Wallet</string>
+    <string name="wallet_pass_notif_title_ui">Auto-Parse Travel Notifications &amp; SMS</string>
+    <string name="wallet_pass_notif_desc">Watches 12306, Umetrip, airline, and XiaoV Suggestion notifications via standard Notification Access (no root required).</string>
+    <string name="wallet_pass_screenshot_title">Auto-Scan New Boarding Pass Screenshots</string>
+    <string name="wallet_pass_screenshot_desc">Power-saving scan on new screenshots: runs barcode detection first and skips Chinese OCR when no QR/barcode is found. Barcode-less 12306 screenshots can still be imported manually or via SMS/notifications. Requires Photos permission and Notification Access above.</string>
+    <string name="wallet_pass_status_fmt">Notif Access: %1$s  |  Photos: %2$s</string>
+    <string name="wallet_pass_perm_on">Granted</string>
+    <string name="wallet_pass_perm_off">Off</string>
+    <string name="wallet_pass_btn_screenshot">Pick Screenshot</string>
+    <string name="wallet_pass_btn_paste">Paste SMS/Text</string>
+    <string name="wallet_pass_btn_history">Recent Passes (%1$d)</string>
+    <string name="wallet_pass_perm_notif_title">Enable Notification Access</string>
+    <string name="wallet_pass_perm_notif_msg">Please enable VTGOOGLE Wallet Pass Listener in system settings to receive 12306 / airline / XiaoV trip notifications.</string>
+    <string name="wallet_pass_perm_go_settings">Open Settings</string>
+    <string name="wallet_pass_paste_title">Paste Flight or 12306 SMS</string>
+    <string name="wallet_pass_paste_hint">Paste 12306 ticket SMS or airline/Umetrip notification text…</string>
+    <string name="wallet_pass_paste_confirm">Parse &amp; Preview</string>
+    <string name="wallet_pass_history_title">Recent Detected Passes</string>
+    <string name="wallet_pass_history_clear">Clear</string>
+    <string name="wallet_pass_analyzing_title">Scanning Offline</string>
+    <string name="wallet_pass_analyzing_msg">Reading barcodes and text locally…</string>
+    <string name="wallet_pass_confirm_title">Import to Google Wallet</string>
+    <string name="wallet_pass_add_btn">Add to Google Wallet</string>
+    <string name="wallet_pass_parse_none">No valid flight boarding pass or 12306 train trip was detected.</string>
+    <string name="wallet_pass_analyze_error">Offline scan failed (ensure Google Play Services can download ML Kit modules on first use): %1$s</string>
+    <string name="wallet_pass_open_failed">Could not launch Google Wallet pass importer. Ensure Google Play Services is installed.</string>
+    <string name="wallet_pass_field_org">Issuer</string>
+    <string name="wallet_pass_field_date">Date</string>
+    <string name="wallet_pass_field_boarding">Boarding</string>
+    <string name="wallet_pass_field_departure">Departure</string>
+    <string name="wallet_pass_field_gate">Gate</string>
+    <string name="wallet_pass_field_terminal">Terminal</string>
+    <string name="wallet_pass_field_counter">Check-in</string>
+    <string name="wallet_pass_field_seat">Seat</string>
+    <string name="wallet_pass_field_passenger">Passenger</string>
+    <string name="wallet_pass_field_ref">Booking/Order</string>
+    <string name="wallet_pass_field_barcode">Barcode</string>
+    <string name="wallet_pass_barcode_yes">Original (%1$s)</string>
+    <string name="wallet_pass_barcode_no">None (info card)</string>
+
+    <string name="section_gms_power">Google Background Power Saver (Root)</string>
+    <string name="gms_power_switch_title">Restrict Unneeded Google Background Services</string>
+    <string name="gms_power_switch_desc">Disables unused Play Services sensors, offline Find Hub beacons, nearby sharing, telemetry, and always-on Wi-Fi/BLE scanning without affecting FCM push, Google Wallet, or Maps navigation. Syncs a KernelSU service.d guard for reboots and re-root.</string>
+    <string name="gms_power_guard_ready">Reboot/re-root guard active</string>
+    <string name="gms_power_guard_pending">Tap Apply to sync reboot guard</string>
+    <string name="gms_power_status_applied">%1$d/%2$d services disabled · %3$d/%4$d scans/telemetry off · %5$s</string>
+    <string name="gms_power_status_drift">Detected %1$d items restored by system or Play Services update. Tap Apply Now to re-disable.</string>
+    <string name="gms_power_status_off">Off (%1$d/%2$d services · %3$d/%4$d scans/telemetry currently off)</string>
+    <string name="gms_power_status_missing">Google Play Services not installed</string>
+    <string name="gms_power_btn_select">Select Items (%1$d/%2$d)</string>
+    <string name="gms_power_btn_reapply">Apply Now</string>
+    <string name="gms_power_dialog_title">Select Google Background Items to Disable</string>
+    <string name="gms_power_tag_off">[Off]</string>
+    <string name="gms_power_tag_on">[Active]</string>
+    <string name="gms_power_apply_btn">Save &amp; Apply</string>
+    <string name="gms_power_select_all">Select All</string>
+    <string name="gms_power_applied_toast">Applied Google power saver (%1$d services, %2$d system settings off)</string>
+    <string name="gms_power_restored_toast">Restored all Google background services and scan settings</string>
+    <string name="gms_power_group_personal_safety_title">Personal Safety Sensors &amp; Sound</string>
+    <string name="gms_power_group_personal_safety_desc">Stops background accelerometer &amp; audio sensing (3 services)</string>
+    <string name="gms_power_group_find_hub_offline_title">Find Hub Offline BLE Beacon</string>
+    <string name="gms_power_group_find_hub_offline_desc">Stops persistent offline Bluetooth tracking beacon (1 service)</string>
+    <string name="gms_power_group_nearby_sharing_title">Quick Share / Nearby Presence</string>
+    <string name="gms_power_group_nearby_sharing_desc">Stops background nearby discovery &amp; sharing listeners (4 services)</string>
+    <string name="gms_power_group_extra_sensors_tether_title">Motion Sickness, Home Presence &amp; Tether</string>
+    <string name="gms_power_group_extra_sensors_tether_desc">Stops motion-cues, Home Wi-Fi presence &amp; Chromebook tether (4 services)</string>
+    <string name="gms_power_group_telemetry_diagnostics_title">Usage &amp; Diagnostics Telemetry</string>
+    <string name="gms_power_group_telemetry_diagnostics_desc">Stops Clearcut/stats uploads &amp; error reporting (7 services + 3 flags)</string>
+    <string name="gms_power_group_background_scanning_title">Always-On Wi-Fi &amp; BLE Scanning</string>
+    <string name="gms_power_group_background_scanning_desc">Turns off background Wi-Fi and Bluetooth scanning (2 settings)</string>
+    <string name="block_qq_doze_restore">阻止 vivo 将 QQ 自动加回省电白名单</string>
+    <string name="block_qq_doze_restore_desc">只阻止电源管理服务自动添加，保留当前名单和手动设置。移除 QQ 后，熄屏消息可能延迟。</string>
 </resources>

@@ -1,67 +1,80 @@
 # VTGOOGLE
 
-[English](README_EN.md) | 简体中文
+在 vivo 国行 OriginOS 上使用 Google 钱包、数字助理、即圈即搜、FCM 推送和原生实时更新。模块也可以把航班和 12306 行程整理成 Google 钱包能尝试导入的卡券。
 
-面向 vivo **OriginOS（CN ROM / Android 16–17）** 的轻量级 Xposed / Vector / LSPosed 模块，用于在保留国行系统稳定性的同时恢复完整原生 Google 生态与交互体验，配备 **Material 3 设置前端**、**`com.vivo.upslide` 动态字节码自适应** 与 **GitHub Actions 自动构建**。
+[下载 1.2.0-beta.1](https://github.com/xkkabishou/VTGOOGLE/releases/tag/120-1.2.0-beta.1) · [反馈问题](https://github.com/xkkabishou/VTGOOGLE/issues) · [旧版 1.1.0](https://github.com/xkkabishou/VTGOOGLE/releases/tag/v1.1.0) · [GPL-3.0](LICENSE)
 
----
+> **旧版用户请先看这里**
+>
+> 本次测试版的包名是 `io.github.xkkabishou.vtgoogle`，使用独立长期签名。早期 `io.github.vtgoogle` 与本版无法覆盖升级，偏好和卡券历史也不会自动迁移。若旧版启用了后台省电，请先在旧版里关闭该功能并核对相关系统设置。停用旧模块后，再启用本版。请勿同时启用两版。
 
-## 核心功能
+## 支持范围
 
-| 功能 | 作用域 | 说明 |
-|---|---|---|
-| **恢复谷歌系统特性** | `android` | 运行时移除 `cn.google.services`，注入 `GOOGLE_EXPERIENCE` 与 `CONTEXTUAL_SEARCH`（无需修改 `/product` 分区，改开关需软重启生效） |
-| **双击电源键重映射** | `android` | 默认打开 **Google 钱包**（支持自定义应用或关闭），自动处理锁屏唤醒与解锁；100% 保留「电源键 + 音量下」截屏 |
-| **长按电源键 0.5 秒唤起 Gemini** | `android` | 替换 Jovi 语音为原生 Google 助理 / Gemini 浮层，完整保留长按 3 秒电源菜单 |
-| **长按底部小白条唤起即圈即搜** | `android` + `com.vivo.upslide` | 动态识别 `UpSlide` 混淆符号并取消桌面最近任务动画，可调 `0–150 ms` 等待延迟防闪屏 |
-| **禁用安全键盘密码劫持** | `android` | 令 `VivoInputMethodManagerServiceImpl.isSecImsOn()` 返回 `false`，恢复 Google 密码管理器与自动填充内联建议 |
-| **解锁完整原生 FCM 推送** | `android` | 豁免 C2DM/FCM 广播过滤、禁止系统冻结 GMS、允许 FCM 唤醒非恶意冻结应用并放行冷启动拉起 |
-| **全应用解锁原生 Live Updates** | `android` + `com.android.systemui` | **三锁全解**：解除 `system_server` 与 `SystemUI`（原子岛）双重国行白名单限制 + 拦截新安装应用时默认关闭 `OP_POST_PROMOTED_NOTIFICATIONS`（AppOps `163`）；前端另附存量应用一键检测/修复（Root） |
-| **Android Auto USB 握手（默认关闭）** | `android` | 可选开关，在国行 ROM 上转发 GMS 车载投屏 USB 握手至 `IUsbManager` |
+面向国行 OriginOS 的 Android 16–17 版本，主要适配基线为 vivo X200 Ultra、OriginOS 7、Android 17。系统修改依赖 [Vector](https://github.com/JingMatrix/Vector) 或支持相应 Xposed 接口和跨进程偏好的 LSPosed 框架。需自行安装并配置必要的 Google 服务。
 
----
+本次新包名版本已完成构建、单元测试与发布包检查，尚未单独装机验证。功能基线来自旧包名的开发版。系统与插件升级可能改变内部接口。
 
-## 动态特征自适应（UpSlide）
+## 选用功能
 
-OriginOS 每次小版本更新都会重新混淆 `com.vivo.upslide` 内部类名与方法名。`VTGOOGLE` 内置纯 JVM DEX 字节码扫描器（零 `.so` 原生库依赖），基于稳定日志字符串与字节码调用序列在首次加载时自动解析全部 15 个目标符号，并按 `UpSlide.apk` 路径/大小/时间戳缓存结果。
+| 功能 | 默认状态 | 效果与限制 |
+| --- | --- | --- |
+| Google 系统特性 | 开启 | 在运行时调整国行系统向应用报告的特性，保留系统分区。 |
+| 电源键 | 开启 | 双击打开钱包，可选择其他应用或关闭。按住约半秒调用默认数字助理，保留系统截屏组合和长按电源菜单。 |
+| 即圈即搜 | 开启 | 长按底部手势条发起上下文搜索。手势组件版本变化时会重新匹配目标方法。 |
+| 密码输入 | 开启 | 允许当前输入法和自动填充服务接管密码框。偏好系统安全键盘时可关闭此项。 |
+| FCM 推送 | 开启 | 调整 Google Play 服务与接收方的唤醒限制。可排除使用系统推送或自有通道的应用，减少重复提醒。 |
+| 实时更新 | 开启 | 让支持 Android 实时更新的应用有机会显示原生进度通知与原子岛。仍需应用实际发送符合条件的通知。 |
+| 钱包行程导入 | 自动识别关闭 | 手动分享图片、粘贴行程文字，或按需开启通知与截屏识别。 |
+| 后台省电 | 关闭 | 分组管理 Google Play 服务组件、后台扫描和诊断设置。需要 Root。 |
+| 其他选项 | 关闭 | Android Auto USB 握手、隐藏智慧引擎通知、阻止系统自动将 QQ 加回省电白名单，分别控制。 |
 
----
+## 安装与作用域
 
-## 安装与使用
+1. 从发布页下载 `VTGOOGLE-1.2.0-beta.1.apk`，核对校验值后安装。
+2. 在框架管理器中为主用户启用 VTGOOGLE。需要完整功能时勾选下表四项，单独使用行程导入可以跳过此步。
+3. 按框架说明重新加载相关进程。涉及系统框架时需重新加载系统框架。临时 Root 设备整机重启后可能失去 Root。
+4. 打开 VTGOOGLE，核对首页的激活状态、系统钩子和手势组件匹配情况。调整系统特性开关后需要重新加载系统框架。
 
-1. 确保设备已安装 **LSPosed** 或 **Vector**（Zygisk Next / KernelSU 等环境）。
-2. 安装 `VTGOOGLE` APK，并在 Xposed 管理器中启用模块，勾选作用域：
-   - **系统框架 (`android`)**
-   - **`com.vivo.upslide`**
-   - **系统界面 (`com.android.systemui`)**
-3. 执行一次**软重启（Soft Reboot）**。
-4. 打开 **VTGOOGLE** 应用：
-   - 确认顶部状态卡片显示「模块已激活」及 Hook 健康计数。
-   - 若升级前已安装过支持原生 Live Updates 的应用（如 Google Maps、Google Wallet 等），点击底部「**检测并修复存量应用权限（Root）**」即可一键放行 `POST_PROMOTED_NOTIFICATIONS`。
+| 作用域 | 负责的功能 |
+| --- | --- |
+| 系统框架 `android` | 系统特性、电源键、上下文搜索、输入法、FCM、实时更新、可选省电策略与车载握手 |
+| 系统手势 `com.vivo.upslide` | 长按底部手势条 |
+| 系统界面 `com.android.systemui` | 实时更新、原子岛插件衔接与可选的智慧引擎通知过滤 |
+| 系统界面插件 `com.vivo.systemuiplugin` | 原子岛进程中的二次资格判断 |
 
----
+无需勾选银行应用、Google 钱包、播放器或每一个需要接收 FCM 的应用。
 
-## 本地构建与 GitHub Actions
+## 权限与数据
 
-### 本地构建
+- **应用列表**　实时更新检查会读取已安装应用声明的权限，包含无桌面入口的应用。修复已有应用的授权时会列出目标清单，经用户确认后调用 Root。停用模块不会自动撤销已经写入的系统授权。
+- **行程通知**　自动识别需要系统通知使用权，可读取相关应用通知中显示的短信或出行信息。仅手动导入时无需授予通知使用权。
+- **截图与识别**　自动扫描还需要照片访问权限。使用 Google Play 服务提供的端侧条码和中文识别模型，首次使用可能需要联网下载模型。依赖库在最终安装包中声明了网络权限。参见 [ML Kit 条码识别](https://developers.google.com/ml-kit/vision/barcode-scanning/android?hl=zh-cn) 和 [文字识别](https://developers.google.com/ml-kit/vision/text-recognition/v2/android?hl=zh-cn)。
+- **本地记录**　近期行程摘要最多保存 15 条，生成的卡券保存在本机应用缓存。打开导入界面时会将对应文件交给 Google 钱包。清除应用数据会同时清除偏好和历史。请勿在公开反馈中上传票面、姓名、订单号或条码。
+- **卡券限制**　生成的 `.pkpass` 未经承运人签名，能否导入取决于钱包版本。无原始条码的卡片用于查看行程，乘车、登机请使用承运人认可的凭证。
 
-```bash
-./gradlew testDebugUnitTest assembleDebug assembleRelease
+## 省电与恢复
+
+省电总开关默认关闭，分组初始为全选。**启用前先检查分组**，依赖个人安全服务、离线设备查找、附近共享或跨设备连接的用户应保留相应组件。关闭后台扫描也会改变系统级 Wi-Fi 与蓝牙扫描设置。QQ 白名单选项可能影响熄屏收信，智慧引擎过滤会隐藏该应用的全部通知，包括耗电提醒。
+
+启用省电后，模块会以 Root 应用所选设置，并在可用时写入 `98_xkkabishou_vtgoogle_gms_power.sh`。关闭该功能会移除本版脚本，将受管组件切回系统默认状态，并按预设恢复扫描和诊断设置。恢复值可能与开启前的个人设置不同。
+
+移除模块前，先在模块内恢复省电设置，按需撤销系统通知使用权和照片权限，再在框架中停用并重新加载相应进程。系统更新后出现异常，可先停用相关作用域，保留机型、系统版本和脱敏后的错误信息。
+
+## 构建
+
+使用 JDK 17、Android SDK 35、Build Tools 35.0.1 和仓库中的 Gradle Wrapper。
+
+```sh
+./gradlew testDebugUnitTest testReleaseUnitTest lintDebug lintRelease
+./gradlew assembleDebug assembleRelease
 ```
 
-### GitHub Actions 签名配置（可选）
+具备合法取得的本机手势组件时，可将其放在仓库本地的 `work/framework/UpSlide.apk` 运行真实文件匹配测试。没有该文件时只跳过这一项，其他单元测试仍会执行。请勿提交系统组件。
 
-仓库内置 `.github/workflows/build.yml`，每次推送或打 `v*` 标签会自动构建并上传 APK。如需发布正式签名包，可在仓库 **Settings → Secrets and variables → Actions** 中添加：
+发布构建启用 R8，输出 `app/build/outputs/apk/release/app-release-unsigned.apk`。持续集成只检查构建，不持有发布密钥。公开测试版在本机签名。使用 `apksigner verify --print-certs` 可核对证书 SHA-256。
 
-- `KEYSTORE_BASE64`：`.jks` / `.keystore` 文件的 Base64 编码
-- `KEYSTORE_PASSWORD`：Keystore 密码
-- `KEY_ALIAS`：密钥别名
-- `KEY_PASSWORD`：密钥密码
+```text
+787b12cacd71a2cab33bfa9946043e880f021a773302b6ff1348e1144ae75804
+```
 
-未配置上述 Secret 时，CI 会自动使用 debug 签名生成可直接安装的测试构建包。
-
----
-
-## 免责声明
-
-本项目基于 [GNU General Public License v3.0](LICENSE) 开源，仅供学习与个人设备研究使用。修改系统框架行为可能因系统更新产生兼容性差异，使用前请做好数据备份。
+项目代码按 [GPL-3.0-only](LICENSE) 发布。[第三方组件说明](app/src/main/assets/licenses/NOTICE.txt) 随 APK 提供。本项目由社区独立开发，与 Google、vivo 和框架维护团队无隶属关系。

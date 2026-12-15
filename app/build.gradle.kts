@@ -1,52 +1,34 @@
-import java.io.File
-
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
 }
 
-val releaseKeystorePath: String? = System.getenv("SIGNING_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
-val hasReleaseKeystore = releaseKeystorePath != null && File(releaseKeystorePath).isFile
-
 android {
-    namespace = "io.github.vtgoogle"
+    namespace = "io.github.xkkabishou.vtgoogle"
     compileSdk = 35
     buildToolsVersion = "35.0.1"
 
     defaultConfig {
-        applicationId = "io.github.vtgoogle"
+        applicationId = "io.github.xkkabishou.vtgoogle"
         minSdk = 28
         targetSdk = 35
-        versionCode = 110
-        versionName = "1.1.0"
+        versionCode = 120
+        versionName = "1.2.0-beta.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    signingConfigs {
-        if (hasReleaseKeystore) {
-            create("release") {
-                storeFile = File(releaseKeystorePath!!)
-                storePassword = System.getenv("SIGNING_STORE_PASSWORD") ?: ""
-                keyAlias = System.getenv("SIGNING_KEY_ALIAS") ?: ""
-                keyPassword = System.getenv("SIGNING_KEY_PASSWORD") ?: ""
-            }
-        }
-    }
-
     buildTypes {
+        // 公开版由维护者在本机签名，持续集成只生成未签名的发布包。
         release {
+            // Git 检出与标签源码压缩包应生成相同产物，版本归属由发布标签记录。
+            vcsInfo.include = false
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = if (hasReleaseKeystore) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
-            }
         }
     }
 
@@ -79,6 +61,8 @@ dependencies {
     implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.constraintlayout:constraintlayout:2.2.0")
     implementation("androidx.coordinatorlayout:coordinatorlayout:1.2.0")
+    implementation("com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1")
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-chinese:16.0.2")
 
     testImplementation("junit:junit:4.13.2")
 }

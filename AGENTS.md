@@ -4,10 +4,12 @@
 
 ## 模块边界
 
-- 入口 `xposed.VtGoogleEntry` 由 `app/src/main/assets/xposed_init` 声明。系统框架、UpSlide、系统界面、系统界面插件四个作用域分工见 README。自检由 `xposed.ModuleStatus` 和 `xposed.HookRegistry` 提供。
-- 运行标识和卡券分享授权应从应用 ID 派生。更改包名或入口时，同步检查偏好、R8 规则、清单、四个宿主及旧版并存行为。发布版省电脚本仅管理本版文件。
+- 入口 `xposed.VtGoogleEntry` 由 `app/src/main/assets/xposed_init` 声明。系统框架、Google Play 服务、UpSlide、系统界面、系统界面插件五个作用域分工见 README。自检由 `xposed.ModuleStatus` 和 `xposed.HookRegistry` 提供。
+- 运行标识和卡券分享授权应从应用 ID 派生。更改包名或入口时，同步检查偏好、R8 规则、清单、五个宿主及旧版并存行为。发布版省电脚本仅管理本版文件。
 - 通知与截屏自动识别、后台省电、智慧引擎过滤、QQ 白名单拦截和车载握手默认关闭。应用清单保留查询应用列表的声明，供实时更新功能按声明的权限筛选应用。手势触感权限由宿主检查。
 - 提交代码前按 README 运行两种单元测试、静态检查与打包。手势组件的真实文件匹配依赖本机材料，测试跳过须单独报告。涉及设备安装、作用域调整或重新加载系统进程前应取得设备所有者授权。
+
+- FCM 网络选择仅作用于主用户 Google Play 服务的推送回调。系统侧只对 Google 自行安排的单次 GCM_HB_ALARM 和 GCM_CONN_ALARM 豁免原厂闹钟对齐，保留原生间隔和用户排除项。
 
 ## 发行检查
 

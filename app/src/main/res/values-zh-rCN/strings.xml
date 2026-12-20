@@ -6,7 +6,7 @@
     <string name="status_active_title">模块已激活</string>
     <string name="status_inactive_title">模块未激活</string>
     <string name="status_active_subtitle">Xposed 已成功注入（%1$s）。除标注需软重启的项外，开关改动实时生效。</string>
-    <string name="status_inactive_subtitle">请在 Vector 或 LSPosed 中启用 VTGOOGLE，按需勾选系统框架、com.vivo.upslide、com.android.systemui 和 com.vivo.systemuiplugin，再重新加载对应进程。</string>
+    <string name="status_inactive_subtitle">请在 Vector 或 LSPosed 中启用 VTGOOGLE，按需勾选系统框架、com.google.android.gms、com.vivo.upslide、com.android.systemui 和 com.vivo.systemuiplugin，再重新加载对应进程。</string>
     <string name="status_prefs_warning">未检测到全局可读配置（New XSharedPreferences）。请确认模块已勾选激活后重新打开本应用。</string>
     <string name="status_hooks_chip">系统 Hook: %1$d/%2$d</string>
     <string name="status_upslide_chip">UpSlide 特征: %1$d/%2$d</string>
@@ -40,7 +40,7 @@
     <string name="sec_ime_desc">让 Google 密码管理器与自动填充内联建议能在密码输入框正常弹出。</string>
 
     <string name="fcm_unlock_title">解锁原生 FCM 推送投递</string>
-    <string name="fcm_unlock_desc">豁免 C2DM/FCM 广播拦截、禁止系统冻结 GMS 并放行 FCM 冷启动唤醒。</string>
+    <string name="fcm_unlock_desc">按需唤醒应用并放行 Gmail 推送同步。勾选 Google Play 服务作用域后，推送连接跟随当前 VPN。保留 Google 原生心跳频率。</string>
     <string name="fcm_exclude_vivo_push_title">自动排除 VivoPush 应用</string>
     <string name="fcm_exclude_vivo_push_desc">自动拦截已接入 VivoPush 通道应用的 FCM 唤醒，避免双重通知。</string>
     <string name="fcm_exclude_summary_fmt">名单已排除 %1$d 个 · 检测到 %2$d 个 VivoPush 应用</string>

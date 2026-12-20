@@ -28,13 +28,13 @@ class PublicPackageTest {
         }
     }
 
-    @Test fun scopeContainsOnlyTheFourHosts() {
+    @Test fun scopeContainsOnlyTheFiveHosts() {
         val xml = DocumentBuilderFactory.newInstance().newDocumentBuilder()
             .parse(File("src/main/res/values/arrays.xml"))
         val items = xml.getElementsByTagName("item")
         val scopes = (0 until items.length).map { items.item(it).textContent.trim() }
-        assertEquals(4, scopes.size)
-        assertEquals(setOf("android", "com.vivo.upslide", "com.android.systemui", "com.vivo.systemuiplugin"), scopes.toSet())
+        assertEquals(5, scopes.size)
+        assertEquals(setOf("android", "com.google.android.gms", "com.vivo.upslide", "com.android.systemui", "com.vivo.systemuiplugin"), scopes.toSet())
     }
 
     @Test fun passProviderUsesPrivateAuthorityAndOnlyExposesThePassCache() {

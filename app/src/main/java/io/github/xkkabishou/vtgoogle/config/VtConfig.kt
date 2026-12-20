@@ -68,7 +68,7 @@ object VtConfig {
     const val MAX_SETTLE_DELAY_MS = 150
     const val DEFAULT_DISABLE_SEC_IME = true
     const val DEFAULT_UNLOCK_FCM = true
-    const val DEFAULT_FCM_EXCLUDE_VIVO_PUSH = true
+    const val DEFAULT_FCM_EXCLUDE_VIVO_PUSH = false
     const val DEFAULT_UNLOCK_LIVE_UPDATES = true
     const val DEFAULT_ANDROID_AUTO_HANDSHAKE = false
     const val DEFAULT_HIDE_ABE_NOTIFICATIONS = false
@@ -84,6 +84,9 @@ object VtConfig {
         const val SEC_IME = "sec_ime"
         const val CONTEXTUAL_SEARCH = "contextual_search"
         const val FCM_PUSH = "fcm_push"
+        const val FCM_DISPATCH = "fcm_dispatch"
+        const val FCM_RECLAIM = "fcm_reclaim"
+        const val GMAIL_FCM_SYNC = "gmail_fcm_sync"
         const val LIVE_UPDATES = "live_updates"
         const val LIVE_UPDATES_INSTALL_GUARD = "live_updates_install_guard"
         const val ANDROID_AUTO = "android_auto"
@@ -100,6 +103,9 @@ object VtConfig {
             SEC_IME,
             CONTEXTUAL_SEARCH,
             FCM_PUSH,
+            GMAIL_FCM_SYNC,
+            FCM_DISPATCH,
+            FCM_RECLAIM,
             LIVE_UPDATES,
             LIVE_UPDATES_INSTALL_GUARD,
             GMS_COMPONENTS,

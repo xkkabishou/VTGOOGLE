@@ -2,7 +2,7 @@
 
 在 vivo 国行 OriginOS 上使用 Google 钱包、数字助理、即圈即搜、FCM 推送和原生实时更新。模块也可以把航班和 12306 行程整理成 Google 钱包能尝试导入的卡券。
 
-[下载 1.2.0-beta.1](https://github.com/xkkabishou/VTGOOGLE/releases/tag/120-1.2.0-beta.1) · [反馈问题](https://github.com/xkkabishou/VTGOOGLE/issues) · [旧版 1.1.0](https://github.com/xkkabishou/VTGOOGLE/releases/tag/v1.1.0) · [GPL-3.0](LICENSE)
+[下载 1.2.0-beta.2](https://github.com/xkkabishou/VTGOOGLE/releases/tag/121-1.2.0-beta.2) · [反馈问题](https://github.com/xkkabishou/VTGOOGLE/issues) · [旧版 1.1.0](https://github.com/xkkabishou/VTGOOGLE/releases/tag/v1.1.0) · [GPL-3.0](LICENSE)
 
 > **旧版用户请先看这里**
 >
@@ -28,16 +28,25 @@
 | 后台省电 | 关闭 | 分组管理 Google Play 服务组件、后台扫描和诊断设置。需要 Root。 |
 | 其他选项 | 关闭 | Android Auto USB 握手、隐藏智慧引擎通知、阻止系统自动将 QQ 加回省电白名单，分别控制。 |
 
+## 锁屏推送与 VPN
+
+公开版 1.2.0-beta.1 用户可直接覆盖安装。请检查已保存的 FCM 排除名单和 VivoPush 自动排除选项。新安装默认允许所有应用按需接收推送。
+
+收到 FCM 后，模块为接收应用在 10 秒内新提交的即时作业放行后台配额，并单独处理 Gmail 的推送同步。保留温控、通知权限和手动强停。Google Play 服务的单次心跳和重连闹钟按原计划运行，Google 自行决定间隔。网络断流仍可能导致延迟。
+
+如需 FCM 跟随 VPN，请在框架中勾选 Google Play 服务，确保 VPN 接管该服务，并检查 VPN 内的分流规则。未连接 VPN 时允许直连。此功能不更改其他应用的网络设置。升级后需重新加载系统框架和 Google Play 服务。
+
 ## 安装与作用域
 
-1. 从发布页下载 `VTGOOGLE-1.2.0-beta.1.apk`，核对校验值后安装。
-2. 在框架管理器中为主用户启用 VTGOOGLE。需要完整功能时勾选下表四项，单独使用行程导入可以跳过此步。
+1. 从发布页下载 `VTGOOGLE-1.2.0-beta.2.apk`，核对校验值后安装。
+2. 在框架管理器中为主用户启用 VTGOOGLE。需要完整功能时勾选下表五项，单独使用行程导入可以跳过此步。
 3. 按框架说明重新加载相关进程。涉及系统框架时需重新加载系统框架。临时 Root 设备整机重启后可能失去 Root。
 4. 打开 VTGOOGLE，核对首页的激活状态、系统钩子和手势组件匹配情况。调整系统特性开关后需要重新加载系统框架。
 
 | 作用域 | 负责的功能 |
 | --- | --- |
 | 系统框架 `android` | 系统特性、电源键、上下文搜索、输入法、FCM、实时更新、可选省电策略与车载握手 |
+| Google Play 服务 `com.google.android.gms` | 让 FCM 推送连接跟随当前 VPN |
 | 系统手势 `com.vivo.upslide` | 长按底部手势条 |
 | 系统界面 `com.android.systemui` | 实时更新、原子岛插件衔接与可选的智慧引擎通知过滤 |
 | 系统界面插件 `com.vivo.systemuiplugin` | 原子岛进程中的二次资格判断 |

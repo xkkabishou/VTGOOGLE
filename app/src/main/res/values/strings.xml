@@ -6,7 +6,7 @@
     <string name="status_active_title">Module Active</string>
     <string name="status_inactive_title">Module Inactive</string>
     <string name="status_active_subtitle">Xposed hook is injected (%1$s). Toggle changes apply immediately unless marked soft-reboot.</string>
-    <string name="status_inactive_subtitle">Enable VTGOOGLE in Vector / LSPosed with scope: System Framework (android), com.vivo.upslide, com.android.systemui, and com.vivo.systemuiplugin, then soft-reboot.</string>
+    <string name="status_inactive_subtitle">Enable VTGOOGLE in Vector / LSPosed with scope: System Framework (android), com.google.android.gms, com.vivo.upslide, com.android.systemui, and com.vivo.systemuiplugin, then soft-reboot.</string>
     <string name="status_prefs_warning">New XSharedPreferences (world-readable) is unavailable. Check Vector/LSPosed activation and re-open this app.</string>
     <string name="status_hooks_chip">System Hooks: %1$d/%2$d</string>
     <string name="status_upslide_chip">UpSlide: %1$d/%2$d matched</string>
@@ -40,7 +40,7 @@
     <string name="sec_ime_desc">Allows Google Password Manager and Autofill inline suggestions to appear on password fields.</string>
 
     <string name="fcm_unlock_title">Unlock Native FCM Push Delivery</string>
-    <string name="fcm_unlock_desc">Exempts C2DM/FCM broadcasts, prevents GMS freezing, and permits cold push wakeup.</string>
+    <string name="fcm_unlock_desc">Allow on-demand FCM delivery and Gmail push sync. Select Google Play services in the module scope to follow the active VPN. Google controls heartbeat timing.</string>
     <string name="fcm_exclude_vivo_push_title">Auto-Exclude VivoPush Apps</string>
     <string name="fcm_exclude_vivo_push_desc">Automatically blocks FCM wakeups for apps declaring VivoPush receivers to avoid duplicate notifications.</string>
     <string name="fcm_exclude_summary_fmt">%1$d in list · %2$d VivoPush apps detected</string>

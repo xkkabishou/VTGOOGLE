@@ -48,11 +48,12 @@ class FcmExclusionPolicyTest {
     fun shouldExclude_respectsDefaultsOverseasVivoPushAndNeverExclude() {
         val defaults = FcmExclusionPolicy.DEFAULT_EXCLUDED_PACKAGES
 
-        assertTrue(FcmExclusionPolicy.shouldExclude("com.tencent.mm", true, { false }, defaults))
-        assertTrue(FcmExclusionPolicy.shouldExclude("com.tencent.mobileqq", true, { false }, defaults))
-        assertTrue(FcmExclusionPolicy.shouldExclude("com.xingin.xhs", true, { false }, defaults))
-        assertTrue(FcmExclusionPolicy.shouldExclude("com.taobao.idlefish", true, { false }, defaults))
-        assertTrue(FcmExclusionPolicy.shouldExclude("com.unionpay", true, { false }, defaults))
+        assertTrue(defaults.isEmpty())
+        assertFalse(io.github.xkkabishou.vtgoogle.config.VtConfig.DEFAULT_FCM_EXCLUDE_VIVO_PUSH)
+        for (pkg in listOf("com.tencent.mm", "com.taobao.idlefish", "com.unionpay", "com.xingin.xhs", "com.microsoft.emmx")) {
+            assertFalse(FcmExclusionPolicy.shouldExclude(pkg, false, { true }, defaults))
+            assertTrue(FcmExclusionPolicy.shouldExclude(pkg, false, { false }, setOf(pkg)))
+        }
 
         assertFalse(FcmExclusionPolicy.shouldExclude("com.grabtaxi.passenger", true, { false }, defaults))
         assertFalse(FcmExclusionPolicy.shouldExclude("com.google.android.gm", true, { false }, defaults))

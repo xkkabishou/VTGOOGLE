@@ -2,6 +2,7 @@
 <resources>
     <string-array name="xposed_scope">
         <item>android</item>
+        <item>com.google.android.gms</item>
         <item>com.vivo.upslide</item>
         <item>com.android.systemui</item>
         <item>com.vivo.systemuiplugin</item>

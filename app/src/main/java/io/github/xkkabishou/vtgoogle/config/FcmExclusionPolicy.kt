@@ -1,6 +1,6 @@
 package io.github.xkkabishou.vtgoogle.config
 
-/** 根据系统推送接入情况和用户选择，决定哪些应用应排除在 FCM 唤醒范围之外，减少重复通知。 */
+/** 仅按用户选择排除应用，避免多条推送通道产生重复通知。 */
 object FcmExclusionPolicy {
 
     const val ACTION_VIVO_PUSH_RECEIVE = "com.vivo.pushclient.action.RECEIVE"
@@ -12,49 +12,8 @@ object FcmExclusionPolicy {
         "android"
     )
 
-    val DEFAULT_EXCLUDED_PACKAGES: Set<String> = linkedSetOf(
-        "com.tencent.mm",
-        "com.tencent.mobileqq",
-        "com.tencent.tim",
-        "com.tencent.wework",
-        "com.tencent.qqmusic",
-        "com.tencent.wetype",
-        "com.xingin.xhs",
-        "com.ss.android.ugc.aweme",
-        "com.smile.gifmaker",
-        "com.sina.weibo",
-        "tv.danmaku.bili",
-        "com.zhihu.android",
-        "com.baidu.tieba",
-        "com.coolapk.market",
-        "gov.pianzong.androidnga",
-        "com.eg.android.AlipayGphone",
-        "com.taobao.taobao",
-        "com.taobao.idlefish",
-        "com.taobao.trip",
-        "com.alibaba.android.rimet",
-        "com.autonavi.minimap",
-        "com.alicloud.databox",
-        "com.baidu.netdisk",
-        "com.quark.browser",
-        "com.jingdong.app.mall",
-        "com.xunmeng.pinduoduo",
-        "com.sankuai.meituan",
-        "com.dianping.v1",
-        "com.sdu.didi.psnger",
-        "com.unionpay",
-        "com.MobileTicket",
-        "com.umetrip.android.msky.app",
-        "ctrip.android.view",
-        "com.sf.activity",
-        "com.ss.android.lark",
-        "com.netease.cloudmusic",
-        "com.wuba.zhuanzhuan",
-        "com.smzdm.client.android",
-        "com.csair.mbp",
-        "cmb.pb",
-        "com.xiaomi.smarthome"
-    )
+    // 默认接收所有应用的 FCM。已有的用户排除设置仍优先。
+    val DEFAULT_EXCLUDED_PACKAGES: Set<String> = emptySet()
 
     val DEFAULT_EXCLUDED_PACKAGES_SERIALIZED: String = serializePackageSet(DEFAULT_EXCLUDED_PACKAGES)
 

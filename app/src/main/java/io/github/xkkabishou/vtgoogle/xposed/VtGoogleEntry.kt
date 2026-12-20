@@ -5,6 +5,7 @@ import de.robv.android.xposed.XC_MethodHook
 import de.robv.android.xposed.XposedHelpers
 import de.robv.android.xposed.callbacks.XC_LoadPackage
 import io.github.xkkabishou.vtgoogle.BuildConfig
+import io.github.xkkabishou.vtgoogle.config.FcmRoutePolicy
 import io.github.xkkabishou.vtgoogle.config.HookConfig
 import io.github.xkkabishou.vtgoogle.config.VtConfig
 import io.github.xkkabishou.vtgoogle.dex.UpSlideSignatureResolver
@@ -12,6 +13,7 @@ import io.github.xkkabishou.vtgoogle.xposed.hooks.AbeNotificationHook
 import io.github.xkkabishou.vtgoogle.xposed.hooks.AndroidAutoHook
 import io.github.xkkabishou.vtgoogle.xposed.hooks.ContextualSearchHook
 import io.github.xkkabishou.vtgoogle.xposed.hooks.FcmPushHook
+import io.github.xkkabishou.vtgoogle.xposed.hooks.FcmRouteHook
 import io.github.xkkabishou.vtgoogle.xposed.hooks.LiveUpdatesHook
 import io.github.xkkabishou.vtgoogle.xposed.hooks.PowerWriteHook
 import io.github.xkkabishou.vtgoogle.xposed.hooks.PowerKeyHook
@@ -26,6 +28,11 @@ class VtGoogleEntry : IXposedHookLoadPackage {
 
     override fun handleLoadPackage(lpparam: XC_LoadPackage.LoadPackageParam) {
         when (lpparam.packageName) {
+            FcmRoutePolicy.GMS -> {
+                if (FcmRoutePolicy.isTargetProcess(lpparam.processName, android.os.Process.myUid())) {
+                    FcmRouteHook.install(lpparam.classLoader, HookConfig())
+                }
+            }
             VtConfig.MODULE_PACKAGE -> hookSelf(lpparam.classLoader)
             VtConfig.ANDROID_PACKAGE -> {
                 ReflectUtils.log("Loaded into system_server (android)")

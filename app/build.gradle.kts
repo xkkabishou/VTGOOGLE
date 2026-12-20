@@ -12,8 +12,8 @@ android {
         applicationId = "io.github.xkkabishou.vtgoogle"
         minSdk = 28
         targetSdk = 35
-        versionCode = 120
-        versionName = "1.2.0-beta.1"
+        versionCode = 121
+        versionName = "1.2.0-beta.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
